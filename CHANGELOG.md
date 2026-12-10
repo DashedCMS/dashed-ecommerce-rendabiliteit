@@ -1,5 +1,9 @@
 # Changelog
 
+## v4.7.1 - 2026-12-10
+
+- Rapport: de kolom Advertenties toont "geen btw" in plaats van "excl. btw" (advertentiekosten zijn het bedrag dat het platform rekent).
+
 ## v4.7.0 - 2026-11-16
 
 ### Added

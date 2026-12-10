@@ -23,6 +23,8 @@
         ];
         // Alle bedragen zijn excl. btw; dat staat ook onder elke geldkolom.
         $ex = new \Illuminate\Support\HtmlString('<span class="block font-normal text-gray-400" style="font-size: 0.7rem;">excl. btw</span>');
+        // Advertentiekosten zijn het bedrag dat de platformen rekenen; daar zit geen btw in, dus geen "excl. btw".
+        $geenBtw = new \Illuminate\Support\HtmlString('<span class="block font-normal text-gray-400" style="font-size: 0.7rem;">geen btw</span>');
         // Verzending: werkelijk (factuur), geschat met factuurfactor of alleen tarief.
         $factorTekst = fn (?float $f) => $f === null ? '—' : number_format($f, 2, ',', '.');
         $roas = fn (?float $r) => $r === null ? '—' : number_format($r, 2, ',', '.');
@@ -189,7 +191,7 @@
                     @endforeach
                     <th class="{{ $th }}">Marge{!! $ex !!}</th>
                     <th class="{{ $th }}">Marge %</th>
-                    <th class="{{ $th }}">Advertenties{!! $ex !!}</th>
+                    <th class="{{ $th }}">Advertenties{!! $geenBtw !!}</th>
                     <th class="{{ $th }}">Vaste lasten{!! $ex !!}</th>
                     <th class="{{ $th }}">Winst{!! $ex !!}</th>
                 </tr>
@@ -266,7 +268,7 @@
                                                     <th class="{{ $th }}">Orders</th>
                                                     <th class="{{ $th }}">Omzet{!! $ex !!}</th>
                                                     <th class="{{ $th }}">Marge na orderkosten{!! $ex !!}</th>
-                                                    <th class="{{ $th }}">Advertenties{!! $ex !!}</th>
+                                                    <th class="{{ $th }}">Advertenties{!! $geenBtw !!}</th>
                                                     <th class="{{ $th }}">ROAS</th>
                                                     <th class="{{ $th }}">Break-even ROAS</th>
                                                 </tr>
@@ -435,7 +437,7 @@
                 <thead class="bg-gray-50 text-right dark:bg-gray-800">
                     <tr>
                         <th class="{{ $th }} text-left">{{ ['dag' => 'Dag', 'week' => 'Week', 'maand' => 'Maand'][$reeksPer] }}</th>
-                        <th class="{{ $th }}">Advertenties{!! $ex !!}</th>
+                        <th class="{{ $th }}">Advertenties{!! $geenBtw !!}</th>
                         <th class="{{ $th }}">Omzet{!! $ex !!}</th>
                         <th class="{{ $th }}">Orders</th>
                         <th class="{{ $th }}">Marge{!! $ex !!}</th>
